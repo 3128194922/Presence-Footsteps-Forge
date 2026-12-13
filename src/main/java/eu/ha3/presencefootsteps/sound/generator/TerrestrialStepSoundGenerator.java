@@ -2,6 +2,7 @@ package eu.ha3.presencefootsteps.sound.generator;
 
 import org.jetbrains.annotations.Nullable;
 
+import eu.ha3.presencefootsteps.compat.SuperiorCombatSoundsCompat;
 import eu.ha3.presencefootsteps.config.Variator;
 import eu.ha3.presencefootsteps.mixins.ILivingEntity;
 import eu.ha3.presencefootsteps.sound.State;
@@ -226,7 +227,9 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
             playedSound |= solver.playAssociation(ply, solver.findAssociation(ply, ply.blockPosition().below(), Solver.MESSY_FOLIAGE_STRATEGY), event);
         } else {
             if (!ply.isDiscrete() || event.isExtraLoud()) {
-                playedSound |= solver.playAssociation(ply, solver.findAssociation(ply, verticalOffsetAsMinus, isRightFoot), event);
+                Association assos = solver.findAssociation(ply, verticalOffsetAsMinus, isRightFoot);
+                playedSound |= solver.playAssociation(ply, assos, event);
+                SuperiorCombatSoundsCompat.onStep(ply, assos);
             }
             isRightFoot = !isRightFoot;
         }
@@ -333,6 +336,7 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
         }
 
         playedSound |= solver.playAssociation(ply, assos, eventType);
+        SuperiorCombatSoundsCompat.onStep(ply, assos);
     }
 
     protected void playMultifoot(LivingEntity ply, double verticalOffsetAsMinus, State eventType) {
@@ -351,5 +355,7 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
 
         playedSound |= solver.playAssociation(ply, leftFoot, eventType);
         playedSound |= solver.playAssociation(ply, rightFoot, eventType);
+        SuperiorCombatSoundsCompat.onStep(ply, leftFoot);
+        SuperiorCombatSoundsCompat.onStep(ply, rightFoot);
     }
 }
